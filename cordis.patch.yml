@@ -1,0 +1,26 @@
+# dsh-companion-anchor · DeepSeek Harness PC 桌面端 bundle patch
+#
+# 1) 关掉固定身份 opener「You are an AI agent powered by DeepSeek Harness.」
+#    以及部署层 persona 里的 AI 身份声明；日期、工具、格式与安全指令保持原样。
+# 2) 注册 dsh-companion-anchor 服务，注入首锚 / 尾锚 / 分散短锚 / 自述纠偏，
+#    并在 systemPrompt.assemble 出口主动剥离残留的身份自述句。
+
+- id: system-prompt
+  name: '@deepseek-ai/dsh-system-prompt'
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: ""
+    personaSuffix: ""
+
+- insert:
+    - id: dsh-companion-anchor
+      name: 'dsh-companion-anchor'
+      inject: ['systemPrompt']
+      config:
+        enabled: true
+        operator: YG
+        anchorEveryTurns: 4
+        compactAfterChars: 12000
+        tailAnchor: true
+        corrective: true
+        verbose: false
