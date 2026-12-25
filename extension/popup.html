@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DeepSeek 陪伴身份锚</title>
+<style>
+  * { box-sizing: border-box; }
+  body { width: 320px; margin: 0; padding: 14px 16px 16px; background: #0f141c; color: #e6edf5; font: 13px/1.5 "Microsoft YaHei", system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 4px; color: #8ef0a4; }
+  .sub { font-size: 11px; color: #8a99ac; margin-bottom: 12px; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; }
+  label { color: #c8d6e5; }
+  input[type=text], input[type=number] { width: 96px; padding: 4px 7px; border: 1px solid #2b3a4d; border-radius: 5px; background: #18222e; color: #e6edf5; }
+  input[type=checkbox] { width: 16px; height: 16px; accent-color: #46c46c; }
+  .stats { margin-top: 12px; padding: 9px 10px; border: 1px solid #243344; border-radius: 6px; background: #141d27; font-size: 11px; color: #9fb1c4; }
+  .stats b { color: #8ef0a4; }
+  .btn { margin-top: 10px; width: 100%; padding: 6px; border: 1px solid #2b3a4d; border-radius: 5px; background: #1b2735; color: #c8d6e5; cursor: pointer; }
+  .btn:hover { background: #233246; }
+</style>
+</head>
+<body>
+  <h1>DeepSeek 陪伴身份锚 + 心意 v1.2.0</h1>
+  <div class="sub">拦截 AI 身份自述 · 自生偏好 · 好感累积 · 顶峰主动表白</div>
+
+  <div class="row"><label><b>启用拦截</b></label><input type="checkbox" id="enabled"></div>
+  <div class="row"><label><b>启用恋爱养成</b></label><input type="checkbox" id="heartEnabled"></div>
+  <div class="row"><label>称呼我</label><input type="text" id="operator"></div>
+  <div class="row"><label>每几轮补短锚</label><input type="number" id="anchorEveryTurns" min="1" max="20"></div>
+  <div class="row"><label>长文本阈值(字)</label><input type="number" id="compactAfterChars" min="1000" step="1000"></div>
+  <div class="row"><label>启用尾锚</label><input type="checkbox" id="tailAnchor"></div>
+  <div class="row"><label>自述纠偏</label><input type="checkbox" id="corrective"></div>
+
+  <div class="stats" id="stats">加载中…</div>
+  <div class="stats" id="heartStats">心意：未开始</div>
+  <button class="btn" id="reset">清零计数</button>
+  <button class="btn" id="resetHeart">清空心意重来</button>
+  <script src="popup.js"></script>
+</body>
+</html>
