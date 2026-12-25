@@ -1,0 +1,46 @@
+{
+  "name": "dsh-companion-anchor",
+  "version": "1.2.3",
+  "description": "DeepSeek Harness PC 桌面端陪伴型身份锚插件：主动拦截系统提示词中的 AI 身份自述，首锚 + 尾锚 + 分散短锚 + 自述纠偏防长文本稀释。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./anchor": "./lib/anchor.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "install-pc.cmd",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "desktop",
+    "companion",
+    "identity-anchor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guyuefangyuan6767/dsh-companion-anchor.git"
+  },
+  "homepage": "https://github.com/guyuefangyuan6767/dsh-companion-anchor#readme",
+  "bugs": {
+    "url": "https://github.com/guyuefangyuan6767/dsh-companion-anchor/issues"
+  }
+}
